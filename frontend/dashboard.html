@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | EduTrack</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-body">
+  <div class="layout">
+    <aside class="sidebar" aria-label="Admin navigation">
+      <div class="sidebar-logo">
+        <a class="brand" href="dashboard.html">
+          <span class="brand-mark">E</span>
+          <span>EduTrack</span>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" href="#overview" data-section="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 13h8V3H3z"/><path d="M13 21h8V11h-8z"/><path d="M13 3h8v6h-8z"/><path d="M3 21h8v-6H3z"/></svg>
+          <span>Overview</span>
+        </a>
+        <a class="nav-item" href="#students" data-section="students">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+          <span>Students</span>
+        </a>
+        <a class="nav-item" href="#users" data-section="users">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Users</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="sidebar-avatar">U</div>
+          <div class="user-details">
+            <span class="user-name" id="sidebar-user-name">Loading</span>
+            <span class="user-role" id="sidebar-user-role">admin</span>
+          </div>
+        </div>
+        <button class="btn-ghost" id="logout-btn" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="mobile-topbar">
+        <a class="brand" href="dashboard.html"><span class="brand-mark">E</span><span>EduTrack</span></a>
+        <div>
+          <span id="mobile-user-name" class="sr-only">EduTrack</span>
+          <button class="btn-ghost" id="mobile-logout-btn" type="button">Logout</button>
+        </div>
+      </div>
+
+      <section class="section-panel active" data-section="overview" id="overview">
+        <header class="page-header">
+          <div>
+            <h1>Institute Overview</h1>
+            <p>Live account visibility, student performance, and operational signals.</p>
+          </div>
+          <a class="btn-primary nav-jump" href="#students" data-section="students">Manage Students</a>
+        </header>
+
+        <div class="stats-grid" aria-label="Dashboard stats">
+          <article class="stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+            </div>
+            <span>Total Users</span>
+            <strong id="stat-users">0</strong>
+            <small class="stat-trend">Profiles synced from auth</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-1.5z"/><path d="M8 7h6"/><path d="M8 11h6"/></svg>
+            </div>
+            <span>Total Students</span>
+            <strong id="stat-total">0</strong>
+            <small class="stat-trend">Academic records</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>
+            </div>
+            <span>Total Classes</span>
+            <strong id="stat-classes">0</strong>
+            <small class="stat-trend">Distinct class groups</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-7"/></svg>
+            </div>
+            <span>Average Marks</span>
+            <strong id="stat-avg">0</strong>
+            <small class="stat-trend">Across all students</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            </div>
+            <span>Failed Students</span>
+            <strong id="stat-failed">0</strong>
+            <small class="stat-trend">Marks below 40</small>
+          </article>
+        </div>
+
+        <section class="top-performer" id="top-performer" aria-label="Top performer"></section>
+      </section>
+
+      <section class="section-panel" data-section="students" id="students">
+        <header class="page-header">
+          <div>
+            <h1>Student Management</h1>
+            <p>Add, edit, filter, and remove academic records from Supabase.</p>
+          </div>
+          <button class="btn-primary" id="add-student-btn" type="button">Add Student</button>
+        </header>
+
+        <div class="filters-bar">
+          <input id="search-input" type="search" placeholder="Search by name..." aria-label="Search students by name">
+          <select id="class-filter" aria-label="Filter students by class">
+            <option value="">All Classes</option>
+          </select>
+          <button class="btn-ghost" id="clear-filters" type="button">Clear</button>
+          <button class="btn-primary" id="add-student-inline-btn" type="button">Add Student</button>
+        </div>
+
+        <div class="student-grid" id="student-grid" aria-live="polite"></div>
+
+        <div class="empty-state" id="empty-state" style="display:none">
+          <svg viewBox="0 0 160 120" fill="none" aria-hidden="true">
+            <rect x="28" y="18" width="104" height="76" rx="12" fill="currentColor" opacity="0.1"/>
+            <circle cx="66" cy="52" r="15" fill="currentColor" opacity="0.25"/>
+            <path d="M42 91c4-18 44-18 48 0" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+            <path d="M100 46h28M100 62h20M100 78h28" stroke="currentColor" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+          </svg>
+          <h3>No students yet</h3>
+          <p>No students match the current filters. Add a new student or clear filters to keep going.</p>
+          <button class="btn-primary" id="empty-add-btn" type="button">Add Student</button>
+        </div>
+      </section>
+
+      <section class="section-panel" data-section="users" id="users">
+        <header class="page-header">
+          <div>
+            <h1>Users</h1>
+            <p>Every registered or logged-in account synced into the profiles table.</p>
+          </div>
+          <button class="btn-ghost" id="refresh-users-btn" type="button">Refresh Users</button>
+        </header>
+
+        <div class="users-panel">
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Role</th>
+                <th>Provider</th>
+                <th>Last Login</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="users-table-body">
+              <tr><td colspan="7">Open the Users section to load profiles.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Student</h3>
+        <button class="modal-close" id="modal-close" type="button" aria-label="Close modal">x</button>
+      </div>
+      <form id="student-form">
+        <div class="form-group">
+          <label for="field-name">Full Name *</label>
+          <input id="field-name" type="text" autocomplete="off" required>
+        </div>
+        <div class="form-group">
+          <label for="field-email">Email Address *</label>
+          <input id="field-email" type="email" autocomplete="off" required>
+        </div>
+        <div class="form-group">
+          <label for="field-password">Student Credential *</label>
+          <input id="field-password" type="text" autocomplete="off" placeholder="Demo credential - e.g. STU2026001" required>
+          <small class="form-hint">Demo credential only. Do not store real user passwords here.</small>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="field-class">Class *</label>
+            <input id="field-class" type="text" autocomplete="off" placeholder="10A or CS-3B" required>
+          </div>
+          <div class="form-group">
+            <label for="field-subject">Subject *</label>
+            <input id="field-subject" type="text" autocomplete="off" placeholder="Mathematics" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="field-marks">Marks (0-100) *</label>
+          <input id="field-marks" type="number" min="0" max="100" step="1" required>
+        </div>
+        <div class="form-error" id="form-error" style="display:none"></div>
+        <div class="form-actions">
+          <button class="btn-ghost" id="modal-cancel" type="button">Cancel</button>
+          <button class="btn-primary" id="form-save" type="submit">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="confirm-backdrop" id="confirm-modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="confirm-card">
+      <h3 id="confirm-title">Delete student</h3>
+      <p id="confirm-message">Are you sure?</p>
+      <div class="confirm-actions">
+        <button class="btn-ghost" id="confirm-cancel" type="button">Cancel</button>
+        <button class="btn-danger" id="confirm-delete" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="js/dashboard.js" type="module"></script>
+</body>
+</html>

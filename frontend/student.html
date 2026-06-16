@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal | EduTrack</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="student-body">
+  <main class="student-shell">
+    <section class="student-portal-card" aria-labelledby="student-title">
+      <header class="student-portal-header">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand-mark">E</span>
+            <span>EduTrack</span>
+          </a>
+          <h1 id="student-title">Student Portal</h1>
+          <p>Signed in as <strong id="portal-name">Loading</strong> <span id="portal-email"></span></p>
+        </div>
+        <button class="btn-ghost" id="student-logout" type="button">Logout</button>
+      </header>
+
+      <div class="student-record" id="student-record">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/student.js" type="module"></script>
+</body>
+</html>
