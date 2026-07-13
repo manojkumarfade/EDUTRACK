@@ -1,118 +1,161 @@
 # EduTrack
 
-A full-stack student academic record management system with role-based access control, file uploads, and Supabase-powered authentication.
+EduTrack is an institute portal built around two login experiences: an admin/institute dashboard and a student portal. It uses Supabase authentication, a FastAPI backend, and a static frontend to let users sign in, sign out, manage profiles, view student records, and keep academic data in sync.
+
+## What This Project Does
+
+The app is centered on role-based access:
+
+- Institute/admin users can log in, view a live dashboard, manage student records, browse synced user profiles, and remove student accounts.
+- Student users can log in to a read-only portal, view their own academic record, and submit or update their details with supporting PDF uploads.
+- Authentication supports Google sign-in, email/password login, and magic-link login through Supabase.
+
+## Screenshots
+
+### Homepage
+
+![EduTrack homepage](assets/Homepage.png)
+
+### Login page
+
+![EduTrack login page](assets/Loginpage.png)
+
+## Main Features
+
+- Student and institute/admin login flows with role-aware redirects
+- Supabase-backed authentication and profile sync
+- Admin dashboard with live statistics
+- Student management with create, edit, filter, and delete actions
+- User management for synced profiles
+- Student self-service portal for viewing and updating records
+- PDF upload support for student documents, limited to 8 MB per file
+- Toasts, loading states, and protected route handling in the frontend
 
 ## Tech Stack
 
 | Layer | Technology |
 |---|---|
-| Backend | Python 3.13, [FastAPI](https://fastapi.tiangolo.com/) |
-| Database | [Supabase](https://supabase.com/) (PostgreSQL + RLS) |
-| Auth | Supabase Auth (Google OAuth, email/password, magic link) |
-| Frontend | Vanilla JavaScript (ES Modules), HTML5, CSS3 |
+| Frontend | Vanilla JavaScript, HTML5, CSS3 |
+| Backend | Python, FastAPI |
+| Database | Supabase PostgreSQL |
+| Authentication | Supabase Auth |
 | Validation | Pydantic 2, email-validator |
-| File Uploads | python-multipart (PDF, 8 MB limit) |
+| File Uploads | FastAPI multipart handling |
 
-## Project Structure
+## How It Works
 
-```
-EduTrack/
-├── backend/               # FastAPI server
-│   ├── routes/            # API route handlers
-│   │   ├── auth.py        # Authentication sync, user profile
-│   │   ├── users.py       # User management (admin)
-│   │   ├── students.py    # CRUD for student records (admin/teacher)
-│   │   ├── student.py     # Student self-service & file uploads
-│   │   └── stats.py       # Aggregate statistics
-│   ├── main.py            # App entry point, CORS, router mounts
-│   ├── config.py          # Env loading & Supabase client init
-│   ├── models.py          # Pydantic request/response models
-│   ├── dependencies.py    # Auth & role-checking dependencies
-│   ├── notifications.py   # SMTP email utilities
-│   └── requirements.txt   # Python dependencies
-├── frontend/              # Client-side app
-│   ├── css/               # Stylesheets
-│   ├── js/                # JavaScript modules
-│   ├── index.html         # Landing page
-│   ├── login.html         # Authentication page
-│   ├── dashboard.html     # Admin/Teacher dashboard
-│   └── student.html       # Student portal
-├── database/              # SQL schemas
-│   ├── schema.sql                    # Fresh schema
-│   └── repair_existing_supabase_schema.sql  # Idempotent migration
-└── .gitignore
-```
+### Public pages
 
-## Getting Started
+- [frontend/index.html](frontend/index.html) is the marketing and entry page.
+- [frontend/login.html](frontend/login.html) contains the institute/admin and student login switcher.
+
+### Admin dashboard
+
+- [frontend/dashboard.html](frontend/dashboard.html) shows institute overview stats, student management, and user management.
+- [backend/routes/stats.py](backend/routes/stats.py) computes totals, averages, failed students, and the top performer.
+- [backend/routes/students.py](backend/routes/students.py) handles student CRUD for admin and teacher roles.
+- [backend/routes/users.py](backend/routes/users.py) lists synced user profiles and removes student accounts.
+
+### Student portal
+
+- [frontend/student.html](frontend/student.html) shows the signed-in student identity and record area.
+- [backend/routes/student.py](backend/routes/student.py) returns the current student's record and supports multipart updates with uploaded PDFs.
+
+### Authentication and access control
+
+- [backend/routes/auth.py](backend/routes/auth.py) syncs the current Supabase user into the profiles table.
+- [backend/dependencies.py](backend/dependencies.py) validates bearer tokens and enforces role access.
+- [frontend/js/auth.js](frontend/js/auth.js) stores the session token, role, email, and name in localStorage and sends users to the correct portal.
+
+## Data Model
+
+The database schema in [database/schema.sql](database/schema.sql) creates two main tables:
+
+- `profiles` stores synced auth users, role, status, provider, and login metadata.
+- `students` stores academic details like name, email, class, subject, marks, and uploaded document URLs.
+
+## Local Setup
 
 ### 1. Prerequisites
 
 - Python 3.13+
-- A [Supabase](https://supabase.com/) project (free tier works)
+- A Supabase project
 
-### 2. Database Setup
+### 2. Configure the database
 
-1. Go to your Supabase project's **SQL Editor**.
-2. Run `database/schema.sql` to create the `profiles` and `students` tables.
-3. If you already have a conflicting `students` table, run `database/repair_existing_supabase_schema.sql` instead.
+Run the SQL in Supabase SQL Editor:
 
-### 3. Backend Configuration
+1. Use [database/schema.sql](database/schema.sql) for a fresh setup.
+2. Use [database/repair_existing_supabase_schema.sql](database/repair_existing_supabase_schema.sql) if your project already has an older `students` table.
 
-```bash
+### 3. Configure the backend
+
+```powershell
 cd backend
-cp .env.example .env
+copy .env.example .env
 ```
 
-Edit `backend/.env` with your Supabase project credentials:
+Set these values in [backend/.env](backend/.env) before starting the server:
 
-| Variable | Description |
+| Variable | Purpose |
 |---|---|
-| `SUPABASE_URL` | Your Supabase project URL |
-| `SUPABASE_SERVICE_ROLE_KEY` | Service role key (admin bypasses RLS) |
-| `SUPABASE_ANON_KEY` | Public anon key (used by frontend) |
-| `BOOTSTRAP_ADMIN_EMAILS` | Comma-separated emails that auto-assign admin role |
-| `API_BASE_URL` | Backend URL (default: `http://localhost:8000`) |
-| `SMTP_*` | Optional SMTP credentials for email notifications |
+| `SUPABASE_URL` | Supabase project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | Backend service role key |
+| `SUPABASE_ANON_KEY` | Public anon key used by the frontend |
+| `BOOTSTRAP_ADMIN_EMAILS` | Emails that should become admin on first sync |
+| `API_BASE_URL` | Backend base URL, default `http://localhost:8000` |
+| `SMTP_*` | Optional email notification settings |
 
-### 4. Run the Backend
+### 4. Run the backend
 
-```bash
+```powershell
 cd backend
 python -m venv .venv
-.venv\Scripts\activate    # Windows
+.venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-The API is available at `http://localhost:8000`. Interactive docs at `http://localhost:8000/docs`.
+The API will be available at `http://localhost:8000`, and the docs at `http://localhost:8000/docs`.
 
-### 5. Frontend Configuration
+### 5. Run the frontend
 
-Open the frontend files and ensure the Supabase keys match your project. The login page reads credentials from `window` variables declared in `login.html`.
+Serve the static frontend from the `frontend` folder:
 
-Serve the frontend with any static file server:
-
-```bash
+```powershell
 cd frontend
 python -m http.server 5500
 ```
 
-## API Endpoints
+Then open `http://localhost:5500/index.html`.
 
-| Method | Endpoint | Auth | Description |
+## API Overview
+
+| Method | Endpoint | Role | Purpose |
 |---|---|---|---|
-| POST | `/api/sync-user` | Bearer | Sync authenticated user profile |
-| GET | `/api/me` | Bearer | Get current user profile |
-| GET | `/api/users` | Admin | List all users |
-| DELETE | `/api/users/{id}` | Admin | Delete user |
-| GET | `/api/students` | Admin/Teacher | List students (filterable) |
-| POST | `/api/students` | Admin/Teacher | Create student record |
-| PUT | `/api/students/{id}` | Admin/Teacher | Update student record |
-| DELETE | `/api/students/{id}` | Admin/Teacher | Delete student record |
-| GET | `/api/student/me` | Bearer | Get own student record by email |
-| POST | `/api/student/me` | Bearer | Upsert own record with file uploads |
-| GET | `/api/stats` | Admin | Aggregate statistics |
-| GET | `/api/health` | None | Health check |
+| POST | `/api/sync-user` | Authenticated | Sync the current Supabase user to profiles |
+| GET | `/api/me` | Authenticated | Get the current user profile |
+| GET | `/api/users` | Admin/Teacher | List synced users |
+| DELETE | `/api/users/{id}` | Admin/Teacher | Remove a student account |
+| GET | `/api/students` | Admin/Teacher | List students with filters |
+| POST | `/api/students` | Admin/Teacher | Create a student record |
+| PUT | `/api/students/{id}` | Admin/Teacher | Update a student record |
+| DELETE | `/api/students/{id}` | Admin/Teacher | Delete a student record |
+| GET | `/api/student/me` | Authenticated | Get the logged-in student record |
+| POST | `/api/student/me` | Authenticated | Upsert the logged-in student record and uploads |
+| GET | `/api/stats` | Admin/Teacher | Dashboard statistics |
+| GET | `/api/health` | Public | Health check |
+
+## Project Structure
+
+```text
+EduTrack/
+├── assets/
+├── backend/
+├── database/
+├── frontend/
+└── README.md
+```
 
 ## License
 
