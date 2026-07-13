@@ -16,9 +16,43 @@ The app is centered on role-based access:
 
 ![EduTrack homepage](assets/Homepage.png)
 
+The homepage introduces EduTrack as the institute command center and links directly to the two login paths.
+
 ### Login page
 
 ![EduTrack login page](assets/Loginpage.png)
+
+The login screen lets users choose between institute/admin and student access, then sign in with Google, email, or magic link.
+
+### Admin portal
+
+![EduTrack admin portal](assets/Admin_Portal.png)
+
+This view highlights the admin dashboard used to review institute metrics and manage student data.
+
+### User dashboard
+
+![EduTrack user dashboard](assets/User's_Dashboard.png)
+
+This screen shows the logged-in user area with the same portal style and account-focused navigation.
+
+### Student portal
+
+![EduTrack student portal](assets/Student_Portal.png)
+
+The student portal presents the signed-in student profile and record overview.
+
+### Student portal details
+
+![EduTrack student portal details](assets/Student_portal_2.png)
+
+This additional student view shows more of the portal layout and record interaction area.
+
+### Student management
+
+![EduTrack student management](assets/Student_Management.png)
+
+This section shows the admin workflow for adding, editing, filtering, and removing student records.
 
 ## Main Features
 
